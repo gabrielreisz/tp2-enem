@@ -11,7 +11,7 @@ Prazos: diagrama ER em 16/11, relatório e vídeo em 02/12.
 ```
 consultas/      as 10 consultas, uma por arquivo
 dados/brutos/   arquivos do INEP
-dados/mg/       dados de MG já filtrados (estão no Drive)
+dados/mg/       dados de MG já filtrados (baixar do Drive)
 er/             diagrama ER
 relatorio/      relatório
 resultados/     tempos das consultas
@@ -20,7 +20,9 @@ resultados/     tempos das consultas
 ## Como começar
 
 1. Instale o MySQL 8.4 e o MySQL Workbench.
-2. Baixe o `microdados_enem_2023.zip` no [site do INEP](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem). Os arquivos que importam estão na pasta `DADOS` do zip.
+2. Baixe os 8 arquivos CSV da [pasta do Drive](https://drive.google.com/drive/folders/1_2TNvieOtuMtcdd6PYUhGcDOaXT00Ats?usp=sharing) e coloque em `dados/mg/`.
+
+Os dados originais estão no [site do INEP](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem) (`microdados_enem_2023.zip`), mas não precisa baixar: os arquivos do Drive já são o recorte de MG.
 
 ## Combinados
 
