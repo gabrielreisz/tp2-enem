@@ -1,0 +1,11 @@
+# dados grandes ficam fora do Git (os CSVs de MG vão para o Drive)
+dados/*
+!dados/brutos/
+!dados/mg/
+dados/brutos/*
+dados/mg/*
+resultados/*
+!**/.gitkeep
+.venv/
+__pycache__/
+.DS_Store
