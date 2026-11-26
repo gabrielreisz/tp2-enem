@@ -6,23 +6,41 @@ Banco no MySQL com os microdados do ENEM 2023 (só Minas Gerais) e 10 consultas,
 
 Prazos: diagrama ER em 16/11, relatório e vídeo em 02/12.
 
-## Pastas
+## Arquivos
 
 ```
-consultas/      as 10 consultas, uma por arquivo
-dados/brutos/   arquivos originais do INEP (no Drive)
-dados/mg/       dados de MG já filtrados (no Drive)
-er/             diagrama ER
-relatorio/      relatório
-resultados/     tempos das consultas
+sql/01_schema.sql     cria o banco e as 7 tabelas
+carga/preparar.py     gera os CSVs de MG a partir dos arquivos do INEP
+carga/carregar.py     cria o banco e carrega os CSVs
+carga/conexao.py      conexão com o MySQL
+consultas/            as 10 consultas, cada uma com suas versões
+medicao/medir.py      roda cada versão 5 vezes e guarda os tempos em resultados/
+er/                   requisitos e diagrama ER
+relatorio/            relatório final, autoavaliação e o script que gera o PDF
+apresentacao/         slides do vídeo em PDF
+dados/brutos/         arquivos originais do INEP (no Drive)
+dados/mg/             dados de MG já filtrados (no Drive)
+resultados/           tempos, planos de execução e amostras dos resultados
 ```
 
-## Como começar
+## Como rodar
 
-1. Instale o MySQL 8.4 e o MySQL Workbench.
-2. Baixe os dados na [pasta do Drive](https://drive.google.com/drive/folders/1_2TNvieOtuMtcdd6PYUhGcDOaXT00Ats?usp=sharing). Ela tem duas pastas:
-   - `mg`: os 8 CSVs já filtrados só com Minas Gerais, um por tabela. É o que vai no banco; coloque em `dados/mg/`.
-   - `brutos`: os arquivos originais do INEP, com o Brasil inteiro. `MICRODADOS_ENEM_2023.csv` (1,7 GB) tem um participante por linha e `ITENS_PROVA_2023.csv` tem as questões de cada caderno. Só servem para consultar a fonte ou refazer o filtro; se baixar, coloque em `dados/brutos/`.
+1. Instale o MySQL 8, o MySQL Workbench e o Python 3.
+2. Instale as bibliotecas: `pip install -r requirements.txt`
+3. Baixe os dados na [pasta do Drive](https://drive.google.com/drive/folders/1_2TNvieOtuMtcdd6PYUhGcDOaXT00Ats?usp=sharing). Ela tem duas pastas:
+   - `mg`: os 7 CSVs já filtrados só com Minas Gerais, um por tabela. Coloque em `dados/mg/`.
+   - `brutos`: os arquivos originais do INEP, com o Brasil inteiro. Só servem para refazer o filtro com `python carga/preparar.py`; se baixar, coloque em `dados/brutos/`.
+4. Crie e carregue o banco: `python carga/carregar.py`
+5. Meça as consultas: `python medicao/medir.py` (ou `python medicao/medir.py q04` para uma só)
+6. Gere o relatório: `python relatorio/gerar_relatorio.py` (lê os tempos de `resultados/` e cria `relatorio/TP2_Relatorio_Grupo3.pdf`)
+
+## Vídeo
+
+Os slides estão em `apresentacao/TP2_Apresentacao.pdf`. Entrega até 02/12, no Wiki do Moodle, com no máximo 20 minutos.
+
+Os scripts usam o usuário root sem senha. Se o seu MySQL tem senha, rode antes `export MYSQL_PASSWORD=suasenha` (no Windows, `set MYSQL_PASSWORD=suasenha`).
+
+Nos arquivos de consulta, `-- @versao` abre uma versão, `-- @preparar` cria o índice antes de medir e `-- @limpar` apaga depois.
 
 ## Combinados
 
