@@ -100,7 +100,7 @@ CONSULTAS = [
      "prova em Belo Horizonte.", 3,
      "Aqui o otimizador não escolheu a melhor ordem. Nas versões A e B ele começa pelos 13 cadernos de "
      "Matemática, busca as 251.247 notas deles em Realiza, depois o participante de cada nota, e só no fim "
-     "descarta quem não é de Belo Horizonte. A subconsulta da versão B não mudou esse plano. Na versão C "
+     "descarta quem não é de Belo Horizonte. As subconsultas com IN da versão B viraram a mesma junção, e a subconsulta no SELECT ainda gerou 40.463 buscas extras em Prova, o que explica B ser mais lenta que A. Na versão C "
      "forçamos a ordem em que a consulta foi escrita: Belo Horizonte, seus 57.959 participantes e as notas "
      "deles pela chave primária de Realiza. Menos linhas passam pelas junções e o tempo caiu para cerca de um "
      "terço."),
@@ -273,7 +273,7 @@ for n, (q, tipo, espec, mostra, comentario) in enumerate(CONSULTAS, 1):
 s.append(Paragraph("6. Conclusões", h1))
 s.append(Paragraph(
     "O que mais mudou o tempo das consultas foi ter um índice na coluna do filtro quando poucas linhas "
-    "atendem à condição (consultas 2, 4, 5 e 8, com ganhos de 5 a 20 vezes). Quando o índice não tem as "
+    "atendem à condição (consultas 2, 4, 5 e 8, com ganhos de 5 a 30 vezes). Quando o índice não tem as "
     "colunas pedidas no SELECT o ganho diminui, como na versão B da consulta 1. Trocar JOIN por subconsulta "
     "com IN, ou por condição no WHERE, quase nunca mudou o plano, porque o otimizador reescreve a consulta "
     "(consultas 3, 5, 8 e 9). A ordem das tabelas só fez diferença quando foi forçada com STRAIGHT_JOIN. Na "

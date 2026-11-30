@@ -44,6 +44,6 @@ Nos arquivos de consulta, `-- @versao` abre uma versão, `-- @preparar` cria o �
 
 ## Combinados
 
-- Todo mundo usa MySQL 8.4.
+- Todo mundo usa MySQL 8.0 (as medições do relatório foram feitas no 8.0.46).
 - Os arquivos de dados não vão para o GitHub.
 - Os tempos do relatório saem todos do mesmo computador.
